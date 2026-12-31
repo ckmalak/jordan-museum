@@ -1627,7 +1627,7 @@ return { open, has: id => GAMES.some(g => g.id === id) || id in S85, auto: id =>
       ? `<td class="l">G${g.series_game}${g.series_before && prevOk ? ` <span class="ha">(${esc(g.series_before)})</span>` : ''}</td>`
       : kind === 'allstar' ? `<td class="l">${esc(g.venue || '')}</td>`
       : `<td>${g.team_game ?? ''}</td><td class="${prevOk ? '' : 'hidden-cell'}">${prevOk ? esc(g.record_before ?? '') : '•••'}</td>`;
-    let cells = `<td class="l">${fmtDate(g.date)}${star}${introKind(g) ? ` <button class="stage ${introKind(g)}" data-intro="${g.id}">Set the stage</button>` : ''}</td>${ctx}
+    let cells = `<td class="l">${fmtDate(g.date)}${star}${introKind(g) ? ` <button class="stage ${introKind(g)}" data-intro="${g.id}">Game intro</button>` : ''}</td>${ctx}
       <td class="l">${esc(away)}${(g.videos || []).some((v) => newUrls.has(v.url)) ? ' <span class="new-badge" title="New video added">NEW</span>' : ''}</td><td class="l">${esc(home)}</td>
       ${sp(score)}${sp(res)}${kind === 'regular' ? sp(esc(g.record_after ?? '')) : ''}`;
     const cols = visibleStatCols();
@@ -1759,7 +1759,7 @@ return { open, has: id => GAMES.some(g => g.id === id) || id in S85, auto: id =>
   $('#nav').innerHTML = data.seasons.map((s) =>
     `<a href="#s-${s.id}" class="${s.type === 'gap' ? 'gap' : ''}">${esc(s.short || s.label)}</a>`).join('');
   $('#intro').textContent = data.meta.intro || '';
-  $('#footer').innerHTML = `<div class="credits">Game data and box scores from <a href="https://www.basketball-reference.com/" target="_blank" rel="noopener">Basketball-Reference.com</a>. Pre-game intros use game results and team ratings adapted from <a href="https://github.com/fivethirtyeight/data/tree/master/nba-elo" target="_blank" rel="noopener">FiveThirtyEight</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</div>${esc(data.meta.sources_note || '')}<div class="legend"><span><span class="star">★</span> famous game</span><span style="color:#5c6372">gray rows</span><span>= Jordan did not play (reason in italics)</span><span>Score shown as away–home</span><span><span style="color:#ff4040">▶</span> recommended video (Channel 23)</span><span><span style="color:#8b93a3">▷</span> other channel</span><span>½ = partial game</span><span><b style="color:var(--gold)">Set the stage</b> pre-game intro (solid gold: hand-written)</span></div>`;
+  $('#footer').innerHTML = `<div class="credits">Game data and box scores from <a href="https://www.basketball-reference.com/" target="_blank" rel="noopener">Basketball-Reference.com</a>. Pre-game intros use game results and team ratings adapted from <a href="https://github.com/fivethirtyeight/data/tree/master/nba-elo" target="_blank" rel="noopener">FiveThirtyEight</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</div>${esc(data.meta.sources_note || '')}<div class="legend"><span><span class="star">★</span> famous game</span><span style="color:#5c6372">gray rows</span><span>= Jordan did not play (reason in italics)</span><span>Score shown as away–home</span><span><span style="color:#ff4040">▶</span> recommended video (Channel 23)</span><span><span style="color:#8b93a3">▷</span> other channel</span><span>½ = partial game</span><span><b style="color:var(--gold)">Game intro</b> the story before tip-off (solid gold: hand-written)</span></div>`;
 
   render();
 
