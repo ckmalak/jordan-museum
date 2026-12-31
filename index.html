@@ -278,6 +278,7 @@ details a{display:inline-block;margin:2px 14px 6px 0}
 .sheet h4{font:700 20px/1.2 Georgia,serif;margin:0 0 3px}
 .foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 24px;margin-top:26px;border-top:1px solid;padding-top:14px;font-family:Barlow,sans-serif}.foot details{margin:0;flex:1 1 220px}.foot .b{background:#191614;color:#f1ede2}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}#recap{padding:0 0 0}.sheet{min-height:100%}}
+.pog .sec{margin-bottom:10px}
 </style>
 <div id="story" role="dialog" aria-modal="true" aria-label="Pre-game intro">
 <div class="scene" data-s="out"></div><div class="scene" data-s="in"></div><div class="scrim"></div><div class="shade"></div>
@@ -2240,7 +2241,7 @@ const CITY = { WSB: 'Washington', MIL: 'Milwaukee', KCK: 'Kansas City', DEN: 'De
 
 /* One-page game summaries, written by hand, by date. Everything here gives the game away: only show it after the visitor asks.
    The final score and Jordan's line come from jordan-games.json. h headline, d deck, q points per quarter [Chicago, opponent], p story,
-   k takeaways [heading, text], g player of the game (highest Game Score on either team) { n name, t team, s Game Score, l line, w why }, src sources.
+   k takeaways [heading, text], g player of the game (highest Game Score on either team) { n name, t team, s Game Score, l line, w why, second: runner-up { n, t, s, l }, needed when Jordan comes first }, src sources.
    Game Score = PTS + .4 FG - .7 FGA - .4 (FTA - FT) + .7 ORB + .3 DRB + STL + .7 AST + .7 BLK - .4 PF - TOV */
 const RGM = 'https://basketball.realgm.com/nba/boxscore/', ROOKIE = ['In All Airness, notes on Oct 26 to Nov 9', 'https://www.basketballrecord.com/michael-jordans-rookie-nba-season-10-10-2/'],
   MUSE = ['StatMuse, single-game statistics', 'https://www.statmuse.com/nba'];
@@ -2272,7 +2273,8 @@ const RECAP = {
   k:[['He won it on defense too','Six steals and two blocks to go with the 37 points.'],
      ['Woolridge was the perfect partner','30 points and 12 rebounds. Dailey, the usual second scorer, was out ill.'],
      ['Chicago lived at the line','The Bulls made 38 of 48 free throws, the Bucks 23 of 34. Milwaukee actually made four more shots from the field.']],
-  g:{ n:'Michael Jordan', t:'Chicago', s:32.9, l:'37 points on 13 of 24 shooting, 6 steals, 5 assists', w:'The first time in the NBA that he was the best player on the floor.' },
+  g:{ n:'Michael Jordan', t:'Chicago', s:32.9, l:'37 points on 13 of 24 shooting, 6 steals, 5 assists', w:'The first time in the NBA that he was the best player on the floor.',
+    second:{ n:'Orlando Woolridge', t:'Chicago', s:25.9, l:'30 points on 10 of 15 shooting, 12 rebounds, 4 assists' } },
   src:[['Box score, RealGM',RGM+'1984-10-29/Milwaukee-at-Chicago/132751'],['United Press International, Oct 29, 1984','https://www.upi.com/Archives/1984/10/29/Rookie-Michael-Jordan-scored-22-of-his-37-points/3048467874000/']] },
 
 '1984-10-30': { h:'Three wins in four games, this time as a team', d:'Jordan leads all scorers on a so-so shooting night, and the other Bulls make it count.',
@@ -2371,7 +2373,8 @@ function summary(r, o = {}) {
   <div class="two"><div>
     <section class="mj"><h3>Jordan’s night</h3><p class="big"><b>${s.pts}</b> points</p><dl>${box.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
     <section class="pog"><h3>Player of the game</h3><p class="nm">${esc(P.n)}</p><p class="tm">${esc(P.t)}</p><p>${esc(P.l)}. ${esc(P.w)}</p>
-      <ul>${gs(P.n, P.s, 'top')}${P.n === 'Michael Jordan' ? '' : gs('Michael Jordan', s.gmsc, '')}</ul>
+      <ul>${gs(P.n, P.s, 'top')}${P.second ? gs(P.second.n, P.second.s, '') : P.n === 'Michael Jordan' ? '' : gs('Michael Jordan', s.gmsc, '')}</ul>
+      ${P.second ? `<p class="sec"><b>Second best: ${esc(P.second.n)}, ${esc(P.second.t)}.</b> ${esc(P.second.l)}.</p>` : ''}
       <p class="fine">Picked by Game Score, which turns a whole box score into one number. About 10 is an average game, 40 is a great one.</p></section>
   </div><div>
     <section class="tale"><h3>How it went</h3>${c.p.map(p => `<p>${esc(p)}</p>`).join('')}</section>
