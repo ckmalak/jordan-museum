@@ -2243,8 +2243,7 @@ const CITY = { WSB: 'Washington', MIL: 'Milwaukee', KCK: 'Kansas City', DEN: 'De
    The final score and Jordan's line come from jordan-games.json. h headline, d deck, q points per quarter [Chicago, opponent], p story,
    k takeaways [heading, text], g player of the game (highest Game Score on either team) { n name, t team, s Game Score, l line, w why, second: runner-up { n, t, s, l }, needed when Jordan comes first }, src sources.
    Game Score = PTS + .4 FG - .7 FGA - .4 (FTA - FT) + .7 ORB + .3 DRB + STL + .7 AST + .7 BLK - .4 PF - TOV */
-const RGM = 'https://basketball.realgm.com/nba/boxscore/', ROOKIE = ['In All Airness, notes on Oct 26 to Nov 9', 'https://www.basketballrecord.com/michael-jordans-rookie-nba-season-10-10-2/'],
-  MUSE = ['StatMuse, single-game statistics', 'https://www.statmuse.com/nba'];
+const RGM = 'https://basketball.realgm.com/nba/boxscore/', MUSE = ['StatMuse, single-game statistics', 'https://www.statmuse.com/nba'];
 const RECAP = {
 '1984-10-26': { h:'Bulls win the opener. The rookie gets a rough welcome', d:'Jordan misses 11 of his 16 shots and takes a frightening fall. He also does a bit of everything.',
   q:[[34,23,21,31],[19,26,29,19]],
@@ -2285,7 +2284,81 @@ const RECAP = {
      ['His teammates hardly missed','The other Bulls made 33 of 56 shots, or 59%. Woolridge had 21 points without a turnover.'],
      ['Ball control needs work','Six turnovers and five fouls. He now has 17 turnovers in four games.']],
   g:{ n:'Reggie Theus', t:'Kansas City', s:17.3, l:'22 points on 7 of 13 shooting, 5 assists, 2 steals', w:'Chicago’s former star had the best line of the night against his old team, and lost. Jordan scored more, but needed 21 shots and lost the ball six times.' },
-  src:[['Box score, RealGM',RGM+'1984-10-30/Chicago-at-Kansas-City/132757']] }
+  src:[['Box score, RealGM',RGM+'1984-10-30/Chicago-at-Kansas-City/132757']] },
+
+'1984-11-01': { h:'Denver runs away from the Bulls', d:'Chicago keeps up for three quarters. Then the thin air and Calvin Natt win.',
+  q:[[28,31,30,24],[30,36,30,33]],
+  p:['The Nuggets led by seven at halftime and still by seven after three quarters. They won the last one 33–24.','T. R. Dunn made Jordan work for everything. He took only 15 shots and finished with 17 points.'],
+  k:[['Nobody could stop Natt','He made 11 of 15 shots and scored 31. Alex English and Dan Issel added 49 between them.'],['Dailey and Woolridge kept Chicago close','Quintin Dailey had 26 points, Orlando Woolridge 24.'],['A parade to the free-throw line','Each team shot 45 free throws.']],
+  g:{ n:'Calvin Natt', t:'Denver', s:29.4, l:'31 points on 11 of 15 shooting, 6 rebounds, 4 assists', w:'Traded for one of the league’s top scorers, and scoring like one.' },
+  src:[['Box score, RealGM',RGM+'1984-11-01/Chicago-at-Denver/132767']] },
+
+'1984-11-07': { h:'Silent for a half, then 25 points', d:'Jordan does all his scoring after the break and Chicago comes from behind in Detroit.',
+  q:[[26,35,29,32],[34,27,23,34]],
+  p:['Detroit led by eight after one quarter. It was 61–61 at halftime, and Jordan had not scored.','Then he scored 25, including nine points and three dunks in about three minutes. He was on the floor for only 27 minutes and finished with five fouls.'],
+  k:[['Dailey carried the load early on','Quintin Dailey led Chicago with 29 points.'],['Isiah was brilliant and careless','Isiah Thomas had 35 points and 10 assists, but lost the ball nine times. He also passed 5,000 points for his career.'],['Chicago kept shooting','The Bulls took 103 shots, 13 more than Detroit.']],
+  g:{ n:'Isiah Thomas', t:'Detroit', s:21.0, l:'35 points on 12 of 28 shooting, 10 assists, 6 rebounds, 3 steals', w:'Even nine turnovers could not hide how much he did. His team still lost.' },
+  src:[['Box score, RealGM',RGM+'1984-11-07/Chicago-at-Detroit/133266']] },
+
+'1984-11-08': { h:'Jordan takes the Garden on his first night there', d:'33 points on 22 shots, and a full house in New York sees the Bulls win by 15.',
+  q:[[36,33,35,17],[25,25,31,25]],
+  p:['It was hardly a contest. Chicago was up 11 after one quarter, 19 at halftime and 23 after three.','Jordan made 15 of 22 shots in his first regular-season game at Madison Square Garden, one night after playing in Detroit.'],
+  k:[['Chicago barely missed','The Bulls made 50 of 83 shots, or 60%. Woolridge made 10 of 11.'],['King got his points, not the game','Bernard King scored 34 for New York, but no other Knick had more than 13.'],['Wes Matthews ran the show','The guard signed two weeks ago had 11 assists.']],
+  g:{ n:'Michael Jordan', t:'Chicago', s:29.3, l:'33 points on 15 of 22 shooting, 8 rebounds, 5 assists', w:'New York had never seen him in a league game before.',
+    second:{ n:'Bernard King', t:'New York', s:22.9, l:'34 points on 13 of 23 shooting, 4 rebounds, 4 assists' } },
+  src:[['Box score, RealGM',RGM+'1984-11-08/Chicago-at-New-York/133273']] },
+
+'1984-11-10': { h:'Jordan wins it with four seconds left', d:'Two late blocks at one end, the winning basket at the other.',
+  q:[[29,27,21,41],[32,18,35,31]],
+  p:['Chicago was eight points down going into the fourth quarter, and then scored 41.','Jordan blocked Clark Kellogg twice late in the game and made the winning basket with four seconds left. It is the first game-winner of his career.'],
+  k:[['Five blocks from a guard','He also had nine rebounds. He made only 9 of 22 shots, but not many players change a game this way.'],['Three men scored 88 of the 118 points','Woolridge had 31, Dailey 30 and Jordan 27.'],['Third win in four nights','All three on the road: Detroit, New York and now Indianapolis.']],
+  g:{ n:'Clark Kellogg', t:'Indiana', s:28.9, l:'31 points on 12 of 20 shooting, 11 rebounds, no turnovers', w:'His first game of the season after knee surgery. Jordan beat him where it counted, in the last seconds.' },
+  src:[['Box score, RealGM',RGM+'1984-11-10/Chicago-at-Indiana/133284']] },
+
+'1984-11-13': { h:'45 points in his ninth game', d:'George Gervin is in the building, but the rookie puts on the scoring show.',
+  q:[[32,22,32,34],[30,28,31,28]],
+  p:['San Antonio led by four at halftime and by three after three quarters. Jordan scored 16 in the fourth to turn it around.','He made 18 of 27 shots, including a three-pointer at the first-quarter buzzer.'],
+  k:[['More than a scorer','He also had 10 rebounds, the first time he has reached double figures in anything but points.'],['Gervin still has it','The four-time scoring champion made 12 of 21 shots for 28 points.'],['The Stadium is still half empty','Only 9,866 people saw it.']],
+  g:{ n:'Michael Jordan', t:'Chicago', s:37.5, l:'45 points on 18 of 27 shooting, 10 rebounds, 3 steals', w:'His best game yet, by a clear margin.',
+    second:{ n:'George Gervin', t:'San Antonio', s:19.2, l:'28 points on 12 of 21 shooting, 5 assists, 4 rebounds' } },
+  src:[['Box score, RealGM',RGM+'1984-11-13/San-Antonio-at-Chicago/133298']] },
+
+'1984-11-15': { h:'The champions show Chicago the difference', d:'Boston wins every quarter and owns the boards.',
+  q:[[25,27,24,29],[28,31,30,36]],
+  p:['Jordan had four fouls before halftime and played only 33 minutes. He still scored 27, but had just two rebounds and two assists.','Larry Bird missed 11 of 17 shots and it did not matter. He and Robert Parish took 17 rebounds each.'],
+  k:[['The quiet forward hurt most','Cedric Maxwell scored 30 points and shot 14 free throws.'],['Out-muscled','Boston won the rebounds 56–42.'],['The big names fill the Stadium','17,753 people came, almost twice the crowd of two nights ago.']],
+  g:{ n:'Cedric Maxwell', t:'Boston', s:24.6, l:'30 points on 10 of 17 shooting, 7 rebounds, 6 of them on offense', w:'On a team of stars, he was the one Chicago could not handle.' },
+  src:[['Box score, RealGM',RGM+'1984-11-15/Boston-at-Chicago/133309']] },
+
+'1984-11-17': { h:'Moses Malone is too much', d:'Jordan misses 13 of 17 shots on the night he first meets Julius Erving.',
+  q:[[32,16,23,29],[32,22,30,25]],
+  p:['It was 32–32 after one quarter. Chicago scored only 39 points in the next two, and Philadelphia was 13 ahead going into the fourth.','Malone scored 39 and took 19 rebounds. Erving added 26 points.'],
+  k:[['A bad shooting night, not a lazy one','Jordan had seven assists, five steals and made all eight free throws.'],['Half the rebounds','Philadelphia had 55, Chicago 28.'],['David Greenwood is back','Chicago’s best rebounder of last season played his first game after a contract dispute. He had five rebounds.']],
+  g:{ n:'Moses Malone', t:'Philadelphia', s:33.7, l:'39 points on 12 of 23 shooting, 19 rebounds, 2 blocks', w:'He made 15 of 16 free throws. The Bulls had nobody who could keep him off the boards.' },
+  src:[['Box score, RealGM',RGM+'1984-11-17/Philadelphia-at-Chicago/133322']] },
+
+'1984-11-19': { h:'Seventy-four points in one half', d:'Chicago leads at the break, then cannot stop Indiana at all.',
+  q:[[35,34,27,24],[35,28,39,35]],
+  p:['The Bulls were six points up at halftime. Indiana won the second half 74–51.','Vern Fleming scored 24 of his 26 points after the break. Chicago has now lost three in a row at home.'],
+  k:[['No defense','Indiana made 56 of 95 shots, or 59%, and seven Pacers scored 14 or more.'],['Jordan got his 34','He took 26 shots and 16 free throws, but had only two assists.'],['The crowd has gone again','7,516 people, two days after 18,116 came to see Philadelphia.']],
+  g:{ n:'Orlando Woolridge', t:'Chicago', s:23.5, l:'27 points on 9 of 17 shooting, 7 rebounds, 2 steals', w:'No turnovers either. His best efforts were lost in a bad defensive night.' },
+  src:[['Box score, RealGM',RGM+'1984-11-19/Indiana-at-Chicago/133404']] },
+
+'1984-11-21': { h:'35 and 13 are not enough', d:'Jordan leads his team in points, and almost in rebounds, but Chicago gives the ball away 25 times.',
+  q:[[19,27,25,27],[27,21,30,30]],
+  p:['Chicago was close all night, two points down at halftime and seven after three quarters, but never close enough.','It is the fourth defeat in a row, and the first stop on a seven-game road trip.'],
+  k:[['Twenty-five turnovers','Milwaukee had 12, and took 17 more shots.'],['Jordan the rebounder','Thirteen, the most of his career so far.'],['Pressey ran the Bucks','Paul Pressey had 27 points and seven assists on a night when Moncrief scored 16.']],
+  g:{ n:'Michael Jordan', t:'Chicago', s:26.7, l:'35 points on 11 of 22 shooting, 13 rebounds', w:'The best player on the floor, by a little, on the losing side.',
+    second:{ n:'Paul Pressey', t:'Milwaukee', s:25.3, l:'27 points on 10 of 16 shooting, 7 assists, 3 steals, 2 blocks' } },
+  src:[['Box score, RealGM',RGM+'1984-11-21/Chicago-at-Milwaukee/133427']] },
+
+'1984-11-23': { h:'An easy night in Seattle ends the slide', d:'Chicago leads 31–14 after one quarter and never looks back.',
+  q:[[31,24,28,30],[14,23,31,26]],
+  p:['After four defeats in a row the Bulls settled this one early. They were 18 points up at halftime.','Jordan needed only 30 minutes and 13 shots for his 23 points.'],
+  k:[['Whatley fed everybody','The point guard had 15 assists and made five of eight shots.'],['Good shots all night','Chicago made 57% of them, Seattle 43%.'],['Greenwood finds his feet','12 points and nine rebounds in his fourth game back.']],
+  g:{ n:'Michael Jordan', t:'Chicago', s:19.5, l:'23 points on 9 of 13 shooting, 4 rebounds, 4 steals', w:'No big numbers, just an efficient night in 30 minutes.',
+    second:{ n:'Al Wood', t:'Seattle', s:18.8, l:'21 points on 9 of 15 shooting, 5 rebounds, 3 assists' } },
+  src:[['Box score, RealGM',RGM+'1984-11-23/Chicago-at-Seattle/133502']] }
 };
 
 /* Full-screen pre-game intro. Call Intro.open(id, { warn, videos, opener }). Intro.has(id) says if one exists. */
@@ -2363,12 +2436,12 @@ function summary(r, o = {}) {
   const them = CITY[r.opp], P = c.g, gs = (n, v, k) => `<li><span>${esc(n)}</span><i class="${k}" style="width:${v / 40 * 100}%"></i><b>${v.toFixed(1)}</b></li>`;
   const line = [['Chicago', c.q[0], r.team_pts], [them, c.q[1], r.opp_pts]]; if (r.home) line.reverse(); // visitors first
   const box = [['Rebounds', s.trb], ['Assists', s.ast], ['Steals', s.stl], ['Blocks', s.blk], ['Turnovers', s.tov], ['Minutes', s.mp], ['Shots', `${s.fg}–${s.fga}`], ['Free throws', `${s.ft}–${s.fta}`]];
-  const vid = full(o.videos), src = [...c.src, ROOKIE, MUSE, ['Jordan’s statistics, Basketball-Reference', r.sources.basketball_reference]];
+  const vid = full(o.videos), ep = (r.date > '1985-06' ? EPISODES2 : EPISODES).find(e => r.date <= e[0]), src = [...c.src, [`In All Airness, notes on ${ep[2]}`, `${r.date > '1985-06' ? EP2 : EP}${ep[1]}/`], MUSE, ['Jordan’s statistics, Basketball-Reference', r.sources.basketball_reference]];
   recap.style.setProperty('--deep', g.deep); recap.style.setProperty('--hot', g.hot); recap.style.setProperty('--onhot', g.onhot);
   recap.innerHTML = `<div class="bar"><button id="rclose">Close</button></div><article class="sheet">
   <div class="mast"><span>The morning after</span><span>${esc(next(r.date))}</span></div>
   <h2 id="rh">${esc(c.h)}</h2><p class="deck">${esc(c.d)}</p>
-  <table class="line"><caption>${esc(g.when)}, ${esc(g.where)}</caption><thead><tr><th scope="col"><span class="vh">Team</span></th>${['1st', '2nd', '3rd', '4th'].map(x => `<th scope="col">${x}</th>`).join('')}<th scope="col">Final</th></tr></thead>
+  <table class="line"><caption>${esc(g.when)}, ${esc(g.where)}</caption><thead><tr><th scope="col"><span class="vh">Team</span></th>${['1st', '2nd', '3rd', '4th', 'OT', '2OT'].slice(0, c.q[0].length).map(x => `<th scope="col">${x}</th>`).join('')}<th scope="col">Final</th></tr></thead>
   <tbody>${line.map(([n, q, t]) => `<tr${t === Math.max(r.team_pts, r.opp_pts) ? ' class="won"' : ''}><th scope="row">${esc(n)}</th>${q.map(x => `<td>${x}</td>`).join('')}<td class="fin">${t}</td></tr>`).join('')}</tbody></table>
   <div class="two"><div>
     <section class="mj"><h3>Jordan’s night</h3><p class="big"><b>${s.pts}</b> points</p><dl>${box.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
